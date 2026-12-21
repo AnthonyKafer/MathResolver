@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Arquivos de Origem">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Arquivos de Cabeçalho">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Arquivos de Recurso">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Arquivos de Cabeçalho\input">
+      <UniqueIdentifier>{de763f56-039b-4d5f-88d4-322801b771f8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Arquivos de Cabeçalho\mem_management">
+      <UniqueIdentifier>{1bfb3c38-d8fa-474c-9aa4-6d6e77794634}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Arquivos de Cabeçalho\parser">
+      <UniqueIdentifier>{e62d6525-3f0a-4033-ac75-738bfecb536f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Arquivos de Cabeçalho\parser\lexeme">
+      <UniqueIdentifier>{55d417ee-9554-4e40-9563-9d7dce78dd4d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Arquivos de Cabeçalho\tokens_tree">
+      <UniqueIdentifier>{04a2eb3d-2685-4857-9529-61ea8eb127f9}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main.c">
+      <Filter>Arquivos de Origem</Filter>
+    </ClCompile>
+    <ClCompile Include="input.c">
+      <Filter>Arquivos de Cabeçalho\input</Filter>
+    </ClCompile>
+    <ClCompile Include="ring_buffer.c">
+      <Filter>Arquivos de Cabeçalho\mem_management</Filter>
+    </ClCompile>
+    <ClCompile Include="parser.c">
+      <Filter>Arquivos de Cabeçalho\parser</Filter>
+    </ClCompile>
+    <ClCompile Include="tokens_tree.c">
+      <Filter>Arquivos de Cabeçalho\tokens_tree</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="input.h">
+      <Filter>Arquivos de Cabeçalho\input</Filter>
+    </ClInclude>
+    <ClInclude Include="ring_buffer.h">
+      <Filter>Arquivos de Cabeçalho\mem_management</Filter>
+    </ClInclude>
+    <ClInclude Include="lexeme.h">
+      <Filter>Arquivos de Cabeçalho\parser\lexeme</Filter>
+    </ClInclude>
+    <ClInclude Include="parser.h">
+      <Filter>Arquivos de Cabeçalho\parser</Filter>
+    </ClInclude>
+    <ClInclude Include="tokens_tree.h">
+      <Filter>Arquivos de Cabeçalho\tokens_tree</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,10 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/Itens de Solução/">
+    <File Path="gitignore" />
+  </Folder>
+  <Project Path="MathResolver/MathResolver.vcxproj" Id="2338388b-285c-48ce-9a69-30e32c26db23" />
+</Solution>
