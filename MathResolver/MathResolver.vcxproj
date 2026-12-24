@@ -138,22 +138,21 @@
       <EnableSegmentHeap>true</EnableSegmentHeap>
     </Manifest>
   </ItemDefinitionGroup>
-  <ItemGroup>
+    <ItemGroup>
     <ClCompile Include="main.c" />
-    <ClCompile Include="parser.c" />
     <ClCompile Include="src\input\input.c" />
     <ClCompile Include="src\mem_management\ring_buffer.c" />
     <ClCompile Include="src\parser\parser.c" />
+    <ClCompile Include="src\stack\stack.c" />
     <ClCompile Include="src\tokens_tree\tokens_tree.c" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="parser.h" />
     <ClInclude Include="src\input\input.h" />
     <ClInclude Include="src\mem_management\ring_buffer.h" />
     <ClInclude Include="src\parser\lexeme\lexeme.h" />
     <ClInclude Include="src\parser\parser.h" />
+    <ClInclude Include="src\stack\stack.h" />
     <ClInclude Include="src\tokens_tree\tokens_tree.h" />
-    <ClInclude Include="tokens_tree.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

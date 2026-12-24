@@ -1,4 +1,4 @@
-#include "lexeme/lexeme.h"
+#include "../parser/lexeme/lexeme.h"
 
 #pragma once
 Lexeme* parse_to_lexemes(char* input, int* total_lexems, size_t input_length);

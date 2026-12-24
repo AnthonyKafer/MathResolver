@@ -16,6 +16,9 @@ typedef struct Token_tree {
 	Lexeme_type type;
 	Tree_direction side;
 	char* value;
+	int index;
+	Operation_precedence precedence;
+
 } Token_tree;
 
 Token_tree* mount_tree(Lexeme* lexems, int lexemes_length);

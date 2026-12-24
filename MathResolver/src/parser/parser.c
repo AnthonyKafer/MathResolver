@@ -1,4 +1,3 @@
-#include "lexeme/lexeme.h"
 #include "parser.h"
 #include <stdio.h>
 #include <string.h>
@@ -13,6 +12,25 @@ bool compare(char c, Lexeme_type type) {
 	case Lexeme_type_number: return isalnum(c);
 	}
 }
+//const char FIRST_PRECEDENCE[] = { '^', 'V' };
+//const char SECOND_PRECEDENCE[] = { '*', '/' };
+//const char THIRD_PRECEDENCE[] = { '+', '-' };
+Operation_precedence get_lexeme_precedence(char* lexeme_val, Lexeme_type type) {
+	if (type == Lexeme_type_variable || type == Lexeme_type_number)
+		return Operation_precedence_variable;
+
+	switch (*lexeme_val) {
+	case '^':
+	case 'v':
+		return Operation_precedence_pow_or_root;
+	case '*':
+	case  '/':
+		return Operation_precedence_mult_or_div;
+	case '+':
+	case '-':
+		return Operation_precedence_add_or_sub;
+	}
+}
 
 Lexeme peek_lexeme(int* index, char* input, size_t* tokens_list_index, Lexeme_type type) {
 	int start = *index;
@@ -23,15 +41,17 @@ Lexeme peek_lexeme(int* index, char* input, size_t* tokens_list_index, Lexeme_ty
 	}
 	int lex_name_length = (end - start);
 
-	char* lex_number_value = malloc(lex_name_length + 1);
-	memcpy(lex_number_value, input + start, lex_name_length + 1);
+	char* lex_name = malloc(lex_name_length + 1);
+	memcpy(lex_name, input + start, lex_name_length + 1);
 
-	lex_number_value[lex_name_length] = '\0';
+	lex_name[lex_name_length] = '\0';
 
+	Operation_precedence lexeme_precedence = get_lexeme_precedence(lex_name, type);
 	Lexeme new_lex = {
-		.name = lex_number_value,
+		.name = lex_name,
 		.index = (int)*tokens_list_index,
-		.type = type
+		.type = type,
+		.precedence = lexeme_precedence,
 	};
 
 	*index = end;
