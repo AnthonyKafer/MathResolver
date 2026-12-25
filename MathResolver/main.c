@@ -38,7 +38,11 @@ void main() {
 			printf("Tipo: %s\n\n", lexeme_type_name(curr.type));
 		}
 		Token_tree* root = mount_tree(lexemes, total_lexems);
+
 		print_tree(root);
+
+		int value = root->get_value(root);
+		printf("Resultado: \033[0;32m%d\033[0m\n", value);
 		free(lexemes);
 	}
 

@@ -43,7 +43,36 @@ bool is_closed(Lexeme* lexems, int lexemes_length, int index,
 		return true;
 
 	int next = get_next_index(index, direction);
+
 	return lexems[next].type == Lexeme_type_operation && seen[next];
+}
+
+int pow(int value, int power) {
+	int acc = 1;
+	for (int i = 0; i < power; i++)
+		acc *= value;
+	return acc;
+}
+
+int get_value(Token_tree* root) {
+	if (root->type == Lexeme_type_operation) {
+		int left = get_value(root->left), right = get_value(root->right);
+
+		switch (*root->value) {
+		case '+':
+			return left + right;
+		case '-':
+			return left - right;
+		case '*':
+			return left * right;
+		case '\\':
+			return left / right;
+		case '^':
+			return pow(left, right);
+		}
+	}
+	else if (root->type != Lexeme_type_operation)
+		return atoi(root->value);
 }
 
 Token_tree* fill_children(
@@ -81,7 +110,6 @@ Token_tree* fill_children(
 		operators_by_precedence[curr_precedence] -= 1;
 
 		seen[curr_side_index] = 1;
-
 		curr->left = fill_children(curr, lexems, lexemes_length, next_left, Tree_direction_left, seen, operators_by_precedence, curr_precedence, true);
 		curr->right = fill_children(curr, lexems, lexemes_length, next_right, Tree_direction_right, seen, operators_by_precedence, curr_precedence, true);
 
@@ -91,6 +119,7 @@ Token_tree* fill_children(
 		is_closed(lexems, lexemes_length, curr_side_index, Tree_direction_left, seen) &&
 		is_closed(lexems, lexemes_length, curr_side_index, Tree_direction_right, seen))
 	{
+		seen[curr_side_index] = 1;
 		return curr;
 	}
 
@@ -119,6 +148,7 @@ Token_tree* get_root(Lexeme* lexems, int lexemes_length, int* root_index_res) {
 	token_root->type = root_lex.type;
 	token_root->precedence = root_lex.precedence;
 	token_root->index = root_lex.index;
+	token_root->get_value = get_value;
 	*root_index_res = root_index;
 	return token_root;
 }
@@ -151,8 +181,3 @@ void print_tree(Token_tree* root) {
 	if (root->right)
 		print_tree(root->right);
 }
-
-int resolve_value(Token_tree* node) {
-	return 1;
-}
-

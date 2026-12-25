@@ -7,6 +7,7 @@ typedef enum Tree_direction {
 	Tree_direction_right = 1,
 	Tree_direction_root = -1
 } Tree_direction;
+typedef struct Token_tree Token_tree, * token;
 
 typedef struct Token_tree {
 	struct Token_tree* parent;
@@ -18,9 +19,9 @@ typedef struct Token_tree {
 	char* value;
 	int index;
 	Operation_precedence precedence;
-
+	int(*get_value)(Token_tree* root);
 } Token_tree;
 
 Token_tree* mount_tree(Lexeme* lexems, int lexemes_length);
-int resolve_value(Token_tree* node);
 void print_tree(Token_tree* root);
+int get_value(Token_tree* root);
