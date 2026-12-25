@@ -65,7 +65,7 @@ int get_value(Token_tree* root) {
 			return left - right;
 		case '*':
 			return left * right;
-		case '\\':
+		case '/':
 			return left / right;
 		case '^':
 			return pow(left, right);
