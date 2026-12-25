@@ -3,6 +3,9 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include "../parser/lexeme/lexeme.h"
+#include "../input/input.h"
+#include <string.h>
+
 //
 //const char FIRST_PRECEDENCE[] = { '^', 'V' };
 //const char SECOND_PRECEDENCE[] = { '*', '/' };
@@ -54,9 +57,9 @@ int pow(int value, int power) {
 	return acc;
 }
 
-int get_value(Token_tree* root) {
+int get_value(Token_tree* root, Token_tree* variables, int variables_lenght) {
 	if (root->type == Lexeme_type_operation) {
-		int left = get_value(root->left), right = get_value(root->right);
+		int left = get_value(root->left, variables, variables_lenght), right = get_value(root->right, variables, variables_lenght);
 
 		switch (*root->value) {
 		case '+':
@@ -71,8 +74,77 @@ int get_value(Token_tree* root) {
 			return pow(left, right);
 		}
 	}
-	else if (root->type != Lexeme_type_operation)
+	else if (root->type != Lexeme_type_operation) {
+		if (root->type == Lexeme_type_variable) {
+			for (int i = 0; i < variables_lenght; i++) {
+				Token_tree token_variable = variables[i];
+				if (token_variable.index == root->index)
+					return atoi(token_variable.value);
+			}
+		}
+
 		return atoi(root->value);
+	}
+}
+
+int print_values(Token_tree* root) {
+	if (root->left)
+		print_values(root->left);
+
+	printf("%s", root->value);
+
+	if (root->right)
+		print_values(root->right);
+}
+
+
+int append_variables(Token_tree*** buffer, Token_tree* token, int* curr_index, int* capacity) {
+	if (*curr_index >= *capacity) {
+		*capacity *= 2;
+		Token_tree* temp = realloc(*buffer, *capacity);
+		if (!temp)
+			return -1;
+
+		*buffer = temp;
+	}
+
+	(*buffer)[*curr_index] = token;
+	*curr_index += 1;
+	return 0;
+}
+
+void get_variables(Token_tree* root, int* curr_index, Token_tree*** variables, int* cap) {
+	if (root->type == Lexeme_type_variable) {
+		append_variables(variables, root, curr_index, cap);
+		return;
+	}
+	if (root->left)
+		get_variables(root->left, curr_index, variables, cap);
+	if (root->right)
+		get_variables(root->right, curr_index, variables, cap);
+}
+
+int resolve_values(Token_tree* root) {
+	int cap = 12;
+	int index = 0;
+	Token_tree** variables = malloc(cap * sizeof(Token_tree));
+	get_variables(root, &index, &variables, &cap);
+
+	for (int i = 0; i < index; i++) {
+		int length = 0;
+		size_t size = 0;
+
+		printf("Digite um valor para a variável %s: ", variables[i]->value);
+		char* input = read_line_with_size(stdin, &length, &size);
+		char* value = malloc(length + 1);
+		memcpy(value, input, length + 1);
+		value[length] = '\0';
+		variables[i]->value = value;
+	}
+	printf("Todos os valores adicionados\n");
+	print_values(root);
+	printf("\n");
+	return get_value(root, variables, index);
 }
 
 Token_tree* fill_children(
@@ -135,7 +207,7 @@ Token_tree* get_root(Lexeme* lexems, int lexemes_length, int* root_index_res) {
 	for (int i = 0; i < lexemes_length; i++) {
 		Lexeme curr = lexems[i];
 
-		if (curr.type == Lexeme_type_operation && curr.precedence <= current_greater_precedence) {
+		if (curr.type == Lexeme_type_operation && curr.precedence < current_greater_precedence) {
 			root_index = i;
 			current_greater_precedence = curr.precedence;
 		}
@@ -148,7 +220,7 @@ Token_tree* get_root(Lexeme* lexems, int lexemes_length, int* root_index_res) {
 	token_root->type = root_lex.type;
 	token_root->precedence = root_lex.precedence;
 	token_root->index = root_lex.index;
-	token_root->get_value = get_value;
+	token_root->resolve_values = resolve_values;
 	*root_index_res = root_index;
 	return token_root;
 }

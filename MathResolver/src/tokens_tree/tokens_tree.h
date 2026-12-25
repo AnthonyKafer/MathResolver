@@ -19,9 +19,9 @@ typedef struct Token_tree {
 	char* value;
 	int index;
 	Operation_precedence precedence;
-	int(*get_value)(Token_tree* root);
+	int(*resolve_values)(Token_tree* root);
 } Token_tree;
 
 Token_tree* mount_tree(Lexeme* lexems, int lexemes_length);
 void print_tree(Token_tree* root);
-int get_value(Token_tree* root);
+int resolve_values(Token_tree* root);

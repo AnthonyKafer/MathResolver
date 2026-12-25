@@ -41,7 +41,7 @@ void main() {
 
 		print_tree(root);
 
-		int value = root->get_value(root);
+		int value = root->resolve_values(root);
 		printf("Resultado: \033[0;32m%d\033[0m\n", value);
 		free(lexemes);
 	}
